@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: url("/HelveticaNeue.ttc") format("truetype-collection");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Figma Home (1:3) — light surfaces */
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface-panel: #ffffff;
+  --surface-card: #ffffff;
+  --text-mid: #585858;
+
+  /* Dark bands — use cases, testimonials, FAQ, footer */
+  --surface-dark: #151515;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgb(255 255 255 / 0.6);
+
+  /* Brand — Figma */
+  --primary: #00abe9;
+  --primary-light: #33bcf5;
+
+  /* “Old Way” eyebrow — Figma #ff2a05 */
+  --section-orange: #ff2a05;
+
+  /* Legacy accent tokens (kept for compatibility) */
+  --accent: #ff2a05;
+  --accent-light: #ff5533;
+
+  /* Supporting */
+  --text-muted: rgb(23 23 23 / 0.6);
+  --card-border: #e5e5e5;
+  --usecase-border: #282828;
+  --navbar-line: rgb(255 255 255 / 0.3);
+  --border-accent: rgb(0 171 233 / 0.35);
+  --border-subtle: rgb(23 23 23 / 0.08);
+
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /*
+   * Fluid scale — min viewport 360px → design anchor 1920px (linear).
+   * preferred = calc(Apx + Bvw) where B = (maxPx - minPx) / 1560 * 100,
+   * A = minPx - B * 360 / 100. Use clamp(minRem, preferred, maxRem) unless uncapped.
+   */
+  --bp-stack: 768px;
+
+  --fs-xs: clamp(0.75rem, calc(11.769px + 0.0641vw), 0.8125rem);
+  --fs-sm: clamp(0.8125rem, calc(12.769px + 0.0641vw), 0.875rem);
+  --fs-base: clamp(0.875rem, calc(13.385px + 0.1282vw), 1rem);
+  --fs-lg: clamp(1rem, calc(14.154px + 0.2564vw), 1.25rem);
+  --fs-xl: clamp(1.125rem, calc(15.308px + 0.3846vw), 1.5rem);
+  --fs-2xl: clamp(1.375rem, calc(17.077px + 0.641vw), 2rem);
+  --fs-2xl-active: clamp(1.625rem, calc(18.769px + 0.8333vw), 2rem);
+  --fs-3xl: clamp(1.75rem, calc(21.846px + 1.282vw), 3rem);
+  --fs-4xl: clamp(2.25rem, calc(27.692px + 2.3077vw), 4.5rem);
+  --fs-display: clamp(2.75rem, calc(32px + 3.333vw), 6rem);
+  --fs-hero: clamp(2.5rem, calc(30.769px + 2.5641vw), 5rem);
+  --fs-giant: clamp(2.5rem, calc(10.923px + 8.0769vw), 11rem);
+
+  --lh-tight: 1;
+  --lh-snug: 1.1;
+  --lh-normal: 1.3;
+  --lh-body: 1.5;
+
+  --space-3xs: clamp(0.125rem, calc(-0.077px + 0.0641vw), 0.25rem);
+  --space-2xs: clamp(0.25rem, calc(0.154px + 0.1282vw), 0.5rem);
+  --space-xs: clamp(0.5rem, calc(0.308px + 0.1923vw), 0.75rem);
+  --space-sm: clamp(0.75rem, calc(0.923px + 0.2564vw), 1rem);
+  --space-md: clamp(1rem, calc(1.538px + 0.3846vw), 1.5rem);
+  --space-lg: clamp(1.5rem, calc(2.769px + 0.641vw), 2.5rem);
+  --space-xl: clamp(2.5rem, calc(5.385px + 1.282vw), 4rem);
+  --space-2xl: clamp(4rem, calc(8px + 2.051vw), 6rem);
+  --space-3xl: clamp(6rem, calc(12px + 3.846vw), 10rem);
+  --space-4xl: clamp(8rem, calc(16px + 5.769vw), 15rem);
+
+  --container-pad: clamp(1.25rem, calc(-21.538px + 11.5385vw), 25rem);
+
+  --section-py: clamp(3rem, calc(24px + 3.077vw), 6rem);
+
+  --nav-h: clamp(3.5rem, calc(44px + 1.282vw), 5rem);
+  --btn-h: clamp(2.25rem, calc(34px + 0.5vw), 2.5rem);
+  --btn-h-lg: clamp(2.75rem, calc(42px + 0.564vw), 3.25rem);
+  --btn-min-w: clamp(7.5rem, calc(100px + 2.5vw), 8.5625rem);
+  --btn-px: clamp(1.25rem, calc(18px + 0.641vw), 1.75rem);
+  --btn-px-nav: clamp(1.25rem, calc(18px + 0.641vw), 1.4375rem);
+
+  --hero-h: clamp(42.5rem, calc(544px + 18.59vw), 64.6875rem);
+  --hero-min-h: clamp(35rem, calc(448px + 7.18vw), 45rem);
+  --hero-pt: clamp(6rem, calc(72px + 3.59vw), 8rem);
+  --hero-pb: clamp(4rem, calc(48px + 4.62vw), 7.5rem);
+  --hero-gradient-h: clamp(17.5rem, calc(224px + 13.077vw), 30.1875rem);
+  --hero-lead-w: clamp(20rem, calc(320px + 15.38vw), 46.125rem);
+
+  --card-h-short: clamp(20rem, calc(256px + 12.05vw), 27.75rem);
+  --card-h-tall: clamp(22.5rem, calc(288px + 13.59vw), 38.25rem);
+  --card-radius: 0.5rem;
+
+  --svc-card-w: clamp(16.25rem, calc(235.077px + 6.923vw), 23rem);
+  --svc-gap: clamp(0.5rem, calc(6.154px + 0.5128vw), 1rem);
+  --svc-card-img-h: clamp(13.75rem, calc(202px + 5vw), 18.625rem);
+
+  --icon-btn: clamp(2rem, calc(28px + 0.513vw), 2.5rem);
+  --video-play-btn: clamp(3.5rem, calc(48px + 1.54vw), 5.25rem);
+
+  --testimonial-slide-w: clamp(20rem, calc(240px + 52vw), 64.8125rem);
+  --testimonial-card-max-w: clamp(25rem, calc(320px + 35.38vw), 53.375rem);
+  --testimonial-card-min-h: clamp(22.5rem, calc(288px + 12.82vw), 31.5rem);
+  --testimonial-card-active-max-w: clamp(27.5rem, calc(352px + 43.59vw), 64.8125rem);
+  --testimonial-card-active-min-h: clamp(25rem, calc(320px + 18.718vw), 38.25rem);
+  --testimonial-content-pad: var(--space-md);
+  --testimonial-content-gap: var(--space-sm);
+
+  --ww-text-w: clamp(22.5rem, calc(288px + 18.59vw), 38.4375rem);
+
+  --faq-pt: clamp(3.5rem, calc(44px + 8.59vw), 10.875rem);
+  --faq-pb: clamp(6rem, calc(72px + 9.23vw), 16rem);
+  --form-p: clamp(1.5rem, calc(22px + 1.41vw), 2.75rem);
+
+  --drone-h: clamp(15rem, calc(192px + 20.51vw), 28.5625rem);
+  --drone-w-2xl: clamp(40rem, calc(512px + 18.975vw), 50.6875rem);
+  --drone-offset-x: clamp(0rem, calc(-8px + 4.87vw), 4.375rem);
+  --drone-offset-y: clamp(0rem, calc(0px + 0.833vw), 1rem);
+  /* Linear -96px @ 360 → -428px @ 1920 */
+  --footer-overlap: calc(-96px + (100vw - 360px) * -0.212821);
+  /* Figma `38:44` — footer band height 940px; scales down on narrow viewports */
+  --footer-band-min-h: clamp(36rem, calc(280px + 34.36vw), 58.75rem);
+  --footer-content-pt: clamp(16rem, calc(200px + 9.23vw), 26.25rem);
+  --footer-content-pb: clamp(4rem, calc(48px + 4.1vw), 6rem);
+
+  /* Hero band overlap into rounded panel (~53px @ 1920) */
+  --panel-overlap: clamp(2.75rem, calc(40px + 0.36vw), 3.3125rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-card: var(--surface-card);
+  --color-text-mid: var(--text-mid);
+  --color-surface-dark: var(--surface-dark);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-section-orange: var(--section-orange);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-text-muted: var(--text-muted);
+  --color-card-border: var(--card-border);
+  --color-usecase-border: var(--usecase-border);
+  --color-navbar-line: var(--navbar-line);
+  --color-border-accent: var(--border-accent);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-helvetica);
+}
+
+html {
+  overflow-y: scroll;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Hide scrollbar for carousels but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Swiper ships `.swiper { overflow: hidden }` which clips slides; scope override to our carousel */
+.services-swiper.swiper {
+  overflow: visible;
+}
+
+.services-swiper .swiper-wrapper {
+  overflow: visible;
+}
+
+/* Testimonials — Figma `31:393` / `31:407` (Customer Reviews) */
+.testimonials-embla {
+  cursor: grab;
+}
+
+.testimonials-embla:active {
+  cursor: grabbing;
+}
+
+.testimonials-embla__container {
+  gap: var(--space-sm);
+  will-change: transform;
+  backface-visibility: hidden;
+  touch-action: pan-x pinch-zoom;
+}
+
+.testimonials-embla__slide {
+  flex: 0 0 var(--testimonial-slide-w);
+}
+
+.testimonial-card {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: var(--testimonial-card-max-w);
+  min-height: var(--testimonial-card-min-h);
+  height: auto;
+  border-radius: var(--card-radius);
+  border: 1px solid #282828;
+  background: #171717;
+  transition:
+    max-width 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    min-height 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    border-radius 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+  margin-inline: auto;
+}
+
+.testimonial-card[data-active="true"] {
+  max-width: var(--testimonial-card-active-max-w);
+  min-height: var(--testimonial-card-active-min-h);
+}
+
+.testimonial-card-content {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: var(--testimonial-content-gap);
+  padding: var(--testimonial-content-pad);
+  min-height: inherit;
+  box-sizing: border-box;
+  transition: gap 0.55s cubic-bezier(0.33, 1, 0.68, 1), padding 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card[data-active="true"] .testimonial-card-content {
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.testimonial-quote {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-normal);
+  color: var(--on-dark);
+  font-weight: 400;
+  transition:
+    font-size 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    line-height 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card[data-active="true"] .testimonial-quote {
+  font-size: var(--fs-2xl-active);
+  line-height: var(--lh-snug);
+}
+
+.testimonial-name {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  font-weight: 400;
+  transition:
+    font-size 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    line-height 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card[data-active="true"] .testimonial-name {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+}
+
+.testimonial-role {
+  margin-top: 2px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  opacity: 0.4;
+  transition:
+    font-size 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    line-height 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.35s ease;
+}
+
+.testimonial-card[data-active="true"] .testimonial-role {
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+}
+
+.testimonial-figcap {
+  gap: var(--space-xs);
+  transition: gap 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card[data-active="true"] .testimonial-figcap {
+  gap: var(--space-sm);
+}
+
+.testimonial-avatar {
+  width: clamp(2.25rem, calc(32px + 0.41vw), 3rem);
+  height: clamp(2.25rem, calc(32px + 0.41vw), 3rem);
+  transition:
+    width 0.55s cubic-bezier(0.33, 1, 0.68, 1),
+    height 0.55s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.testimonial-card[data-active="true"] .testimonial-avatar {
+  width: clamp(2.75rem, calc(40px + 0.513vw), 3rem);
+  height: clamp(2.75rem, calc(40px + 0.513vw), 3rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card,
+  .testimonial-card-content,
+  .testimonial-quote,
+  .testimonial-name,
+  .testimonial-role,
+  .testimonial-avatar,
+  .testimonial-figcap {
+    transition-duration: 0.01ms;
+  }
+}
